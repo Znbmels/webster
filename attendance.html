@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Transcript | MyWebster</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/site-bundle-clean.css">
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+        }
+
+        /* Стили для посещаемости (Attendance Section) */
+        .hero-section-attendance {
+            background-color: #b0c4de;
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        .hero-title-underline {
+            font-size: 32px;
+            color: white;
+            font-weight: normal;
+            display: inline-block;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+            padding-bottom: 5px;
+            margin: 0;
+        }
+
+        .attendance-tracking-card {
+            background: white;
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chart-container-large {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 20px;
+        }
+
+        .conic-chart-large {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#84bd3e 0deg 314deg, #d12b2e 314deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-inner-large {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .days-count-large {
+            font-size: 42px;
+            font-weight: bold;
+            color: #333;
+            line-height: 1;
+        }
+
+        .days-label-large {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .attendance-legend-centered {
+            text-align: left;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: inline-block;
+        }
+
+        .dot-present {
+            background-color: #84bd3e;
+        }
+
+        .dot-absent {
+            background-color: #d12b2e;
+        }
+
+        .dot-late {
+            background-color: #e4a11b;
+        }
+
+        .percentage-large-text {
+            font-size: 48px;
+            font-weight: bold;
+            color: #444;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Фильтры в стиле изображения */
+        .filter-section {
+            background: white;
+            margin-top: 20px;
+            border: 1px solid #eee;
+        }
+
+        .filter-header {
+            background: #f8f8f8;
+            padding: 12px 15px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .filter-list-box {
+            padding: 10px 15px;
+        }
+
+        .filter-item-link {
+            display: block;
+            padding: 10px 15px;
+            color: #003594;
+            text-decoration: none;
+            border-bottom: 1px solid #efefef;
+            font-size: 15px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .filter-item-link:last-child {
+            border-bottom: none;
+        }
+
+        .filter-item-link:before {
+            content: "•";
+            color: #003594;
+            margin-right: 15px;
+            display: inline-block;
+            font-size: 20px;
+            vertical-align: middle;
+            margin-left: -5px;
+        }
+
+        .filter-item-link.active {
+            font-weight: bold;
+            text-decoration: underline;
+            color: #000;
+        }
+
+        .filter-item-link.active:before {
+            color: #000;
+        }
+
+        /* Таблица */
+        .records-section {
+            background: white;
+            margin-top: 25px;
+            border: 1px solid #eee;
+        }
+
+        .records-header {
+            background: #f8f8f8;
+            padding: 12px 15px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .attendance-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .status-dot:before {
+            content: "●";
+            margin-right: 5px;
+        }
+
+        .status-present {
+            color: #84bd3e;
+            font-weight: bold;
+        }
+
+        .status-absent {
+            color: #d12b2e;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .hero-title-underline {
+                font-size: 26px;
+            }
+
+            .percentage-large-text {
+                font-size: 40px;
+            }
+        }
+    </style>
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header-container">
+        <i class="fa fa-bars" onclick="toggleMenu()"></i>
+        <span style="font-weight: bold;">My Attendance</span>
+        <i class="fa fa-user"></i>
+    </header>
+
+    <section class="hero-section-attendance">
+        <h1 class="hero-title-underline">Attendance Tracking</h1>
+    </section>
+
+    <main class="main-layout" style="padding: 0;">
+        <div class="attendance-tracking-card">
+            <div class="chart-container-large">
+                <div class="conic-chart-large">
+                    <div class="chart-inner-large">
+                        <span class="days-count-large">55</span>
+                        <span class="days-label-large">Total</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="attendance-legend-centered">
+                <div class="legend-item"><span class="dot dot-present"></span> 48 Present Days</div>
+                <div class="legend-item"><span class="dot dot-absent"></span> 7 Absent Days</div>
+                <div class="legend-item"><span class="dot dot-late"></span> 0 Late Days</div>
+            </div>
+
+            <div class="percentage-large-text">88%</div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-header">FILTER BY SUBJECT:</div>
+            <div class="filter-list-box">
+                <div class="filter-item-link active" onclick="filterData('All', this)">All Subjects</div>
+                <div class="filter-item-link" onclick="filterData('PHIL 2000', this)">PHIL 2000 (Making Decisions)</div>
+                <div class="filter-item-link" onclick="filterData('MDST 2100', this)">MDST 2100 (Media Literacy)</div>
+                <div class="filter-item-link" onclick="filterData('PSYC', this)">PSYC (Psychology)</div>
+                <div class="filter-item-link" onclick="filterData('ANSO 1050', this)">ANSO 1050</div>
+            </div>
+        </div>
+
+        <div class="records-section">
+            <div class="records-header">Attendance Records</div>
+            <div style="overflow-x: auto;">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>SUBJECT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-wrapper">
+        <div class="footer-links">
+            <a href="#">Privacy policy</a>
+            <a href="#">About us</a>
+            <a href="#">Campus Directory</a>
+        </div>
+        <div id="copyright">Powered by Jenzabar. v2024.2</div>
+    </footer>
+
+    <script>
+        const rawData = `
+Sep 8|PHIL 2000|Present, 15|PHIL 2000|Present, 22|PHIL 2000|Absent, 29|PHIL 2000|Present, Oct 6|PHIL 2000|Absent, 20|PHIL 2000|Present, 27|PHIL 2000|Absent, Nov 3|PHIL 2000|Absent, 10|PHIL 2000|Absent, 17|PHIL 2000|Absent, 24|PHIL 2000|Absent, Dec 1|PHIL 2000|Absent, 15|PHIL 2000|Absent, Aug 26|MDST 2100|Absent, Sep 2|MDST 2100|Present, 9|MDST 2100|Absent, 16|MDST 2100|Absent, 23|MDST 2100|Absent, 30|MDST 2100|Present, Oct 7|MDST 2100|Absent, 21|MDST 2100|Absent, 28|MDST 2100|Absent, Nov 4|MDST 2100|Absent, 11|MDST 2100|Present, 18|MDST 2100|Absent, 25|MDST 2100|Absent, Dec 2|MDST 2100|Absent, 9|MDST 2100|Absent, Aug 27|PSYC|Present, Sep 3|PSYC|Absent, 10|PSYC|Present, 17|PSYC|Absent, 24|PSYC|Absent, Oct 8|PSYC|Absent, 22|PSYC|Absent, 29|PSYC|Present, Nov 5|PSYC|Absent, 12|PSYC|Absent, 19|PSYC|Absent, 26|PSYC|Absent, Dec 3|PSYC|Absent, 10|PSYC|Absent, Aug 29|ANSO 1050|Absent, Sep 5|ANSO 1050|Absent, 12|ANSO 1050|Absent, 19|ANSO 1050|Present, 26|ANSO 1050|Present, Oct 3|ANSO 1050|Absent, 10|ANSO 1050|Present, 24|ANSO 1050|Absent, 31|ANSO 1050|Absent, Nov 7|ANSO 1050|Absent, 14|ANSO 1050|Absent, 21|ANSO 1050|Present, 28|ANSO 1050|Absent, Dec 5|ANSO 1050|Present, 12|ANSO 1050|Absent`;
+
+        function initAttendance() {
+            const tbody = document.getElementById('attendance-body');
+            const items = rawData.split(', ');
+            items.forEach(item => {
+                const parts = item.split('|');
+                if (parts.length === 3) {
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-subject', parts[1].trim());
+                    const statusClass = parts[2].trim() === 'Present' ? 'status-present' : 'status-absent';
+                    tr.innerHTML = `<td>${parts[0].trim()}</td><td>${parts[1].trim()}</td><td class="${statusClass}">● ${parts[2].trim()}</td>`;
+                    tbody.appendChild(tr);
+                }
+            });
+        }
+
+        function filterData(subject, element) {
+            document.querySelectorAll('.filter-item-link').forEach(div => div.classList.remove('active'));
+            element.classList.add('active');
+            const rows = document.querySelectorAll('#attendance-body tr');
+            rows.forEach(row => {
+                if (subject === 'All' || row.getAttribute('data-subject').includes(subject)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleMenu() { alert('Menu toggled'); }
+        initAttendance();
+    </script>
+</body>
+
+</html>

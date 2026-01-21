@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Test | MyWebster</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    /* Подключение Glyphicons только для будущих иконок */
+    /* Базовый шрифт иконок (убедись, что путь к шрифту правильный) */
+@font-face {
+    font-family: 'Glyphicons Regular';
+    src: url('fonts/glyphicons-regular.woff') format('woff');
+}
+
+/* Стили кнопки бургера */
+.menu-toggle {
+    background: none;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Сама иконка из шрифта */
+.icon-glyph-burger::before {
+    font-family: 'Glyphicons Regular' !important;
+    content: "\e012"; /* Код трех полосок Jenzabar */
+    color: white;
+    font-size: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Для доступности: фокус при навигации клавиатурой */
+.menu-toggle:focus {
+    outline: 2px solid #8b6f3c; /* Золотистая рамка как у поиска */
+}
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f4f7f9;
+        font-family: 'Open Sans', Arial, sans-serif; /* Основной шрифт портала */
+    }
+
+    /* Контейнер хедера */
+<header class="main-header">
+    <div class="header-left">
+        <span class="icon-glyph menu-btn"></span>
+    </div>
+    
+    <div class="header-right">
+        <span class="login-text">Login</span>
+        <div class="search-box">
+            <span class="icon-glyph search-btn"></span>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Базовый класс для иконок */
+    .icon-glyph {
+        font-family: 'Glyphicons Regular' !important;
+        font-style: normal;
+        font-weight: normal;
+        color: white;
+        font-size: 22px;
+        line-height: 1;
+        display: inline-block;
+    }
+
+    /* Код для трех полосок меню */
+    .menu-btn::before {
+        content: "\e012"; 
+    }
+
+    /* Код для лупы */
+    .search-btn::before {
+        content: "\e003";
+    }
+
+    .main-header {
+        background-color: #003594;
+        height: 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 15px;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .login-text {
+        color: white;
+        font-family: 'Open Sans', serif;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    /* Золотая рамка вокруг поиска как на скрине */
+    .search-box {
+        border: 1px solid #8b6f3c; 
+        padding: 5px 10px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Голубая секция (логотип и приветствие) */
+    .hero-section {
+        background-color: #b0c4de;
+        flex-grow: 1; 
+        display: flex;
+        flex-direction: column; 
+        align-items: center;    
+        justify-content: flex-start;
+        width: 100%;
+        padding: 40px 0;
+    }
+
+    .hero-logo {
+        width: 260px;
+        height: auto;
+        margin-bottom: 25px;
+    }
+
+    /* Текст Welcome: шрифт Open Sans 300 (Light) как в оригинале */
+    .welcome-text {
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 300; 
+        color: #ffffff;
+        font-size: 34px;
+        letter-spacing: -0.5px;
+        text-decoration: none;
+        margin: 0;
+        /* Белая линия под текстом */
+        border-bottom: 1px solid rgba(255,255,255,0.7);
+        padding-bottom: 4px;
+        display: inline-block;
+    }
+
+    /* Футер */
+    .footer-wrapper {
+        flex-shrink: 0;
+        background: #e1e8f2;
+        border-top: 1px solid #003594;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .footer-links a {
+        color: #003594; 
+        font-weight: bold; 
+        margin: 0 10px;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .copyright {
+        font-size: 11px; 
+        color: #666;
+        margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+ <header class="main-header">
+    <div class="header-left">
+        <span class="icon-menu"></span>
+    </div>
+
+<div class="header-left">
+    <button class="menu-toggle" aria-label="Open main menu">
+        <span class="icon-glyph-burger"></span>
+    </button>
+</div>
+    
+    <div class="header-right">
+        <span class="login-text">Login</span>
+        <span class="icon-search"></span>
+    </div>
+</header>
+
+  <section class="hero-section">
+      <img src="images/webster-logo-rgb-transparent_150.png" alt="Webster University" class="hero-logo" />
+      <h1 class="welcome-text">Welcome to MyWebster</h1>
+  </section>
+  
+
+  <footer class="footer-wrapper">
+    <div class="footer-links">
+      <a href="#">Privacy policy</a>
+      <a href="#">About us</a>
+      <a href="#">Campus Directory</a>
+    </div>
+    <div class="copyright">Powered by Jenzabar. v2024.2</div>
+  </footer>
+
+</body>
+</html>

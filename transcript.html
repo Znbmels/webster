@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Transcript | MyWebster</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/site-bundle-clean.css">
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: #f4f7f9;
+        }
+
+        /* Заголовки таблиц как в оригинале */
+        .table-title {
+            background: #f1f4f9;
+            font-weight: bold;
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #dce4ec;
+            margin-top: 20px;
+            color: #333;
+            /* В оригинале более нейтральный темный */
+            border-left: 4px solid var(--webster-navy);
+        }
+
+        .transcript-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 25px;
+            background: #fff;
+        }
+
+        .transcript-table th {
+            background: var(--webster-navy);
+            /* Синие шапки как в глобальном стиле */
+            color: white;
+            text-align: left;
+            padding: 8px 10px;
+            border: 1px solid var(--webster-navy);
+            font-weight: normal;
+            text-transform: capitalize;
+        }
+
+        .transcript-table td {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        /* Чередование строк */
+        .transcript-table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Итоговые строки */
+        .term-totals {
+            background: #eee !important;
+            font-weight: bold;
+        }
+
+        .portlet {
+            background: white;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+    <div class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <button class="glyphicons" style="color: #333;" onclick="toggleMenu()"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="side-menu-content">
+            <a href="index.html" class="menu-item"><i class="fa fa-home"></i> Home</a>
+        </div>
+    </div>
+
+    <header class="site-header-container">
+        <div id="sitemasthead">
+            <div class="left-icons">
+                <button class="glyphicons" onclick="toggleMenu()"><i class="fa fa-bars"></i></button>
+                <a href="dashboard.html" class="glyphicons" style="color: white; margin-left: 5px;"><i
+                        class="fa fa-chevron-left"></i></a>
+            </div>
+            <div style="font-weight: bold; color: white;">My Transcript</div>
+            <div class="right-icons">
+                <button class="glyphicons"><i class="fa fa-user"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <h1 class="welcome-text">Academic Transcript</h1>
+        <p style="color: #fff; margin-top: 5px;">Student: Undergraduate Division</p>
+    </section>
+
+    <main class="main-layout" style="padding: 15px;">
+        <div class="row">
+            <div class="col-xs-12">
+
+                <div class="table-title">1. Spring Semester (Весенний семестр)</div>
+                <div style="overflow-x: auto;">
+                    <table class="transcript-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Title</th>
+                                <th>Grade</th>
+                                <th>Repeat</th>
+                                <th>Attempted</th>
+                                <th>Earned</th>
+                                <th>GPA Credits</th>
+                                <th>Quality Points</th>
+                                <th>GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ESLG 4250</td>
+                                <td>Research Writing</td>
+                                <td>A</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>12.00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>GLBC 1200</td>
+                                <td>Global Cornerstone</td>
+                                <td>A-</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>11.10</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>MATH 1430</td>
+                                <td>College Algebra</td>
+                                <td>B+</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>9.90</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>SPCM 1040</td>
+                                <td>Public Speaking</td>
+                                <td>A-</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>11.10</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>EDEX 1500</td>
+                                <td>Webster 101</td>
+                                <td>A</td>
+                                <td>-</td>
+                                <td>1.00</td>
+                                <td>1.00</td>
+                                <td>1.00</td>
+                                <td>4.00</td>
+                                <td></td>
+                            </tr>
+                            <tr class="term-totals">
+                                <td colspan="4">Term Totals</td>
+                                <td>13.00</td>
+                                <td>13.00</td>
+                                <td>13.00</td>
+                                <td>48.10</td>
+                                <td>3.70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-title">2. Fall Semester (Осенний семестр)</div>
+                <div style="overflow-x: auto;">
+                    <table class="transcript-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Title</th>
+                                <th>Grade</th>
+                                <th>Repeat</th>
+                                <th>Attempted</th>
+                                <th>Earned</th>
+                                <th>GPA Credits</th>
+                                <th>Quality Points</th>
+                                <th>GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ANSO 1050</td>
+                                <td>Global Social Problems</td>
+                                <td>A</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>12.00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>MDST 2100</td>
+                                <td>Media Literacy</td>
+                                <td>A</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>12.00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>PHIL 2000</td>
+                                <td>Making Decisions</td>
+                                <td>A-</td>
+                                <td>-</td>
+                                <td>4.00</td>
+                                <td>4.00</td>
+                                <td>4.00</td>
+                                <td>14.80</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>PSYC 1100</td>
+                                <td>Intro to Psychology</td>
+                                <td>A</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>12.00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>PSYC 1500</td>
+                                <td>Psychology of Adjustment</td>
+                                <td>B+</td>
+                                <td>-</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>3.00</td>
+                                <td>9.85</td>
+                                <td></td>
+                            </tr>
+                            <tr class="term-totals">
+                                <td colspan="4">Term Totals</td>
+                                <td>16.00</td>
+                                <td>16.00</td>
+                                <td>16.00</td>
+                                <td>60.65</td>
+                                <td>3.79</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-title">3. Undergraduate Division Academic Summary (Итоговая)</div>
+                <div style="overflow-x: auto;">
+                    <table class="transcript-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Attempted Credits</th>
+                                <th>Earned Credits</th>
+                                <th>GPA Credits</th>
+                                <th>Quality Points</th>
+                                <th>GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Transfer</td>
+                                <td>0.00</td>
+                                <td>0.00</td>
+                                <td>0.00</td>
+                                <td>0.00</td>
+                                <td>0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Local</td>
+                                <td>29.00</td>
+                                <td>29.00</td>
+                                <td>29.00</td>
+                                <td>108.75</td>
+                                <td>3.75</td>
+                            </tr>
+                            <tr class="term-totals">
+                                <td>Career</td>
+                                <td>29.00</td>
+                                <td>29.00</td>
+                                <td>29.00</td>
+                                <td>108.75</td>
+                                <td>3.75</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-wrapper">
+        <div class="footer-links">
+            <a href="#">Privacy policy</a>
+            <a href="#">About us</a>
+            <a href="#">Campus Directory</a>
+        </div>
+        <div id="copyright">Powered by Jenzabar. v2024.2</div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('active');
+            document.getElementById('menuOverlay').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

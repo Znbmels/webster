@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MyWebster</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/site-bundle-clean.css">
+</head>
+
+<body>
+
+    <!-- Side Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+    <!-- Side Menu Drawer -->
+    <div class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <button class="glyphicons" style="color: #333;" onclick="toggleMenu()"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="side-menu-content">
+            <!-- Home button acts as Logout -->
+            <a href="index.html" class="menu-item"><i class="fa fa-home"></i> Home</a>
+        </div>
+    </div>
+
+    <header class="site-header-container">
+        <div id="sitemasthead">
+            <div class="left-icons">
+                <button class="glyphicons" onclick="toggleMenu()"><i class="fa fa-bars"></i></button>
+            </div>
+
+            <div class="right-icons">
+                <button class="glyphicons"><i class="fa fa-user"></i></button>
+                <button class="glyphicons"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <img src="images/webster-logo-rgb-transparent_150.png" alt="Webster logo" class="hero-logo">
+        <h1 class="welcome-text">Student Dashboard</h1>
+    </div>
+
+    <div class="breadcrumb-bar">
+        <div class="container-fluid">
+            <strong>You are here:</strong> Home &gt; Personal Dashboard
+        </div>
+    </div>
+
+    <main class="main-layout">
+        <div class="row">
+            <!-- Profile Card -->
+            <div class="col-xs-12 col-md-4">
+                <div class="portlet">
+                    <div class="portlet-header-bar">
+                        <h3>My Personal Information</h3>
+                    </div>
+                    <div class="portlet-padding">
+                        <p><strong>Name:</strong> Zamira Xakimova Alisherovna</p>
+                        <p><strong>Student ID:</strong> 4293009</p>
+                        <p><strong>Address:</strong> Humoyun 1 passage, 11</p>
+                        <p><strong>Status:</strong> Active</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links / Attendance -->
+            <div class="col-xs-12 col-md-4">
+                <div class="portlet">
+                    <div class="portlet-header-bar">
+                        <h3>Academics</h3>
+                    </div>
+                    <div class="portlet-padding">
+                        <h4>My Attendance</h4>
+                        <p>Division: Undergraduate</p>
+                        <a href="attendance.html" class="btn btn-default btn-sm"
+                            style="width: 100%; margin-top: 10px; color: #024890; font-weight: bold; border-color: #b0c4de;">
+                            <i class="fa fa-calendar-check-o"></i> View Detailed Attendance
+                        </a>
+
+                        <h4 style="margin-top: 20px;">My Transcript</h4>
+                        <p>Division: Undergraduate</p>
+                        <a href="transcript.html" class="btn btn-default btn-sm"
+                            style="width: 100%; margin-top: 10px; color: #024890; font-weight: bold; border-color: #b0c4de;">
+                            <i class="fa fa-file-text-o"></i> View Transcript
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Degree Progress -->
+            <div class="col-xs-12 col-md-4">
+                <div class="portlet">
+                    <div class="portlet-header-bar">
+                        <h3>Degree Progress</h3>
+                    </div>
+                    <div class="portlet-padding">
+                        <table class="table table-condensed" style="font-size: 13px;">
+                            <tr>
+                                <td>Total Credit Counter</td>
+                                <td style="color: green; text-align: right;">✔ Met</td>
+                            </tr>
+                            <tr>
+                                <td>BA Psychology Major</td>
+                                <td style="color: green; text-align: right;">✔ Met</td>
+                            </tr>
+                            <tr>
+                                <td>Internatnl Language Req</td>
+                                <td style="color: green; text-align: right;">✔ Met</td>
+                            </tr>
+                            <tr>
+                                <td>GCP Curriculum</td>
+                                <td style="color: green; text-align: right;">✔ Met</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-wrapper">
+        <div class="footer-links">
+            <a href="#">Privacy policy</a>
+            <a href="#">About us</a>
+            <a href="#">Campus Directory</a>
+        </div>
+        <div id="copyright">Powered by Jenzabar. v2024.2</div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('active');
+            document.getElementById('menuOverlay').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
